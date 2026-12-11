@@ -20,9 +20,9 @@ type NavItem = {
 };
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
-  { label: "About", href: "/about" },
+  { label: "首页", href: "/" },
+  { label: "作品", href: "/projects" },
+  { label: "关于", href: "/about" },
 ];
 
 function useIsMounted(): boolean {

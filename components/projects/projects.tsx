@@ -37,81 +37,81 @@ const PROJECTS: Project[] = [
     icon: Sparkles,
     iconLabel: "LOOM",
     title:
-      "An AI writing companion that thinks alongside you, allowing you to capture ideas, edits, and drafts in one focused space.",
+      "一款与你并肩思考的 AI 写作伴侣，让你在一个专注的空间中捕捉灵感、编辑和完成草稿。",
     description:
-      "I designed Loom, a focused writing surface where ideas, edits, and drafts coexist without the chat clutter.",
-    meta: "Design Engineer, 2024",
+      "我设计了 Loom——一个专注的写作界面，灵感、编辑和草稿共存，没有聊天信息的干扰。",
+    meta: "设计工程师，2024",
     imageRatio: 752 / 497,
     image:
       "https://cdn.dribbble.com/userupload/46128964/file/b92b9d268dd928642ca94bd49e32923a.jpg?resize=752x497&vertical=center",
-    imageAlt: "Loom AI writing companion mockup",
+    imageAlt: "Loom AI 写作伴侣演示图",
   },
   {
     id: "atlas",
     icon: Compass,
     iconLabel: "Atlas Studio",
-    title: "A two week brand and product sprint for a creative studio.",
+    title: "为一家创意工作室设计的两周品牌与产品冲刺项目。",
     description:
-      "End to end identity, marketing site, and a small product surface designed to feel quietly confident across every touchpoint.",
-    meta: "Product & Brand Designer, 2025",
+      "端到端的视觉识别、营销网站，以及一个小产品界面——每一处触点都散发着沉静自信。",
+    meta: "产品与品牌设计师，2025",
     imageRatio: 1024 / 768,
     image:
       "https://cdn.dribbble.com/userupload/24599416/file/original-1ae5075dcd129aebb16bdbca24b41ac7.png?resize=1024x768&vertical=center",
-    imageAlt: "Atlas Studio brand and product sprint mockup",
+    imageAlt: "Atlas Studio 品牌与产品冲刺演示图",
   },
   {
     id: "rhythm",
     icon: LineChart,
     iconLabel: "Rhythm",
-    title: "Calm analytics for indie founders.",
+    title: "为独立开发者打造的宁静数据分析。",
     description:
-      "A weekly digest that turns raw product data into a simple narrative. Built so you can read it on a Sunday with coffee.",
-    meta: "Founder & Designer, 2024",
+      "一份每周摘要，将原始产品数据转化为简洁的叙事。让你能在周日喝咖啡时轻松阅读。",
+    meta: "创始人 & 设计师，2024",
     imageRatio: 1024 / 768,
     image:
       "https://cdn.dribbble.com/userupload/47357856/file/75841fa59f32f05ca6c5ddf02d08dfe6.png?resize=1024x768&vertical=center",
-    imageAlt: "Rhythm calm analytics mockup",
+    imageAlt: "Rhythm 数据分析演示图",
   },
   {
     id: "groove",
     icon: Wand2,
     iconLabel: "Groove",
     title:
-      "Reimagining the booking flow for a music school, asisting thousands of students in finding the right lessons.",
+      "重新构想一家音乐学校的选课流程，帮助数千名学生找到合适的课程。",
     description:
-      "I led a redesign of the lesson booking experience, cutting drop off in half and making the schedule feel like a calendar people actually want to open.",
-    meta: "Lead Designer, 2023",
+      "我主导了课程预约体验的重新设计，将流失率减半，并让课程安排成为人们真正想打开的日历。",
+    meta: "首席设计师，2023",
     imageRatio: 1024 / 768,
     image:
       "https://cdn.dribbble.com/userupload/43955214/file/original-d4cde1de803e84b97d8892e3444c04b0.png?resize=1024x768&vertical=center",
-    imageAlt: "Groove music school booking flow mockup",
+    imageAlt: "Groove 音乐学校选课流程演示图",
   },
   {
     id: "fieldnote",
     icon: Layers,
     iconLabel: "Fieldnote",
     title:
-      "A pocket sized research tool for design teams that want to get out of their docs and into the world.",
+      "为设计团队打造的口袋型研究工具，让他们走出文档、走进真实世界。",
     description:
-      "Capture quotes, tag patterns, and synthesize themes in one place. The interface stays out of the way so the thinking can happen.",
-    meta: "Design Engineer, 2024",
+      "在一个地方收集引言、标记模式、综合主题。界面退居幕后，让思考自然发生。",
+    meta: "设计工程师，2024",
     imageRatio: 1024 / 768,
     image:
       "https://cdn.dribbble.com/userupload/30310902/file/original-621e7fe47be9d11ee14544456c693bec.png?resize=1024x768&vertical=center",
-    imageAlt: "Fieldnote pocket sized research tool mockup",
+    imageAlt: "Fieldnote 研究工具演示图",
   },
   {
     id: "talkback",
     icon: Bot,
     iconLabel: "Talkback",
-    title: "A friendlier interface for talking to language models.",
+    title: "一个更友好的语言模型对话界面。",
     description:
-      "An exploration of how AI chat could feel less like a terminal and more like a conversation with a curious friend.",
-    meta: "Independent Project, 2025",
+      "探索 AI 聊天如何少一些终端感、多一些与好奇朋友对话的感觉。",
+    meta: "独立项目，2025",
     imageRatio: 1024 / 768,
     image:
       "https://cdn.dribbble.com/userupload/16560717/file/original-c6f745d50302d66609bfe080f99f5396.png?resize=1024x768&vertical=center",
-    imageAlt: "Talkback friendlier AI chat interface mockup",
+    imageAlt: "Talkback AI 聊天界面演示图",
   },
 ];
 
@@ -132,11 +132,10 @@ export function Projects({
         {withHeadline ? (
           <FadeIn className="flex flex-col items-center gap-5 pt-12 pb-10 text-center sm:pt-20 sm:pb-14">
             <h2 className="font-serif text-[2.5rem] font-medium leading-[1.05] tracking-tight text-foreground md:text-[3rem] lg:text-[3.5rem]">
-              My projects
+              我的作品
             </h2>
             <p className="max-w-[33ch] text-[18px] leading-[1.45] tracking-tight text-foreground/65 sm:text-[20px]">
-              From playful experiments to thoughtful systems, a look at the
-              work I&rsquo;m proud to have shipped.
+              从趣味实验到深思熟虑的系统，看看我引以为豪的一些项目。
             </p>
           </FadeIn>
         ) : null}
@@ -153,7 +152,7 @@ export function Projects({
               href="/projects"
               className="border border-foreground/8 focus-ring group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5"
             >
-              View all projects
+              查看全部作品
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
                 aria-hidden="true"

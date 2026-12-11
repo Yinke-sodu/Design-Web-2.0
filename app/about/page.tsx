@@ -10,8 +10,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = createMetadata({
-  title: "About",
-  description: "About me, background, and how to get in touch.",
+  title: "关于",
+  description: "关于我、我的背景，以及如何联系我。",
   path: "/about",
 });
 
@@ -26,17 +26,17 @@ export default function AboutPage(): ReactNode {
         <FadeIn delay={0.5}>
           <div className="rounded-4xl border border-foreground/5 bg-foreground/1.5 p-8 sm:p-12 dark:bg-foreground/3">
             <h1 className="font-serif text-[1.75rem] font-medium tracking-tight text-foreground sm:text-[2rem]">
-              Hello! I&rsquo;m <span className="border-b border-foreground/30 pb-0.5">Josh Mercer</span>.
+              你好！我是 <span className="border-b border-foreground/30 pb-0.5">Josh Mercer</span>。
             </h1>
             <div className="mt-8 space-y-6 text-[17px] leading-[1.7] tracking-tight text-foreground/75 sm:text-[18px]">
               <p>
-                A <strong className="font-semibold text-foreground">product designer and frontend engineer</strong> passionate about building intuitive, human-centered digital experiences. With a background in <strong className="font-semibold text-foreground">visual craft</strong> and <strong className="font-semibold text-foreground">interaction design</strong>, I bring a unique blend of design thinking and technical execution to every project.
+                一名<strong className="font-semibold text-foreground">产品设计师和前端工程师</strong>，热衷于打造直观、以人为本的数字体验。凭借<strong className="font-semibold text-foreground">视觉工艺</strong>和<strong className="font-semibold text-foreground">交互设计</strong>的背景，我将设计思维与技术执行独特融合，带入每一个项目。
               </p>
               <p>
-                My journey into design began when I realized how often good user experience was missing from powerful tools. That led me to embrace <strong className="font-semibold text-foreground">user-centered design</strong> as both a mindset and a craft, one that balances clarity, creativity, and functionality.
+                我对设计的热情始于发现强大工具中往往缺失良好用户体验的问题。这让我将<strong className="font-semibold text-foreground">用户中心设计</strong>视为一种心态和技艺——一种在清晰、创意和功能之间取得平衡的技艺。
               </p>
               <p>
-                Currently leading design at small product teams shipping software for <strong className="font-semibold text-foreground">creative professionals</strong>, I&rsquo;m always looking for opportunities to <strong className="font-semibold text-foreground">shape thoughtful interfaces and build scalable design systems</strong>.
+                目前我在小型产品团队中担任设计负责人，为<strong className="font-semibold text-foreground">创意专业人士</strong>打造软件。我一直在寻找机会，去<strong className="font-semibold text-foreground">塑造深思熟虑的界面并构建可扩展的设计系统</strong>。
               </p>
             </div>
           </div>

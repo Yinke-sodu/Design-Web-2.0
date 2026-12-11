@@ -9,18 +9,18 @@ type Entry = {
 
 const ENTRIES: Entry[] = [
   {
-    school: "Rhode Island School of Design",
-    degree: "BFA, Graphic Design",
+    school: "罗德岛设计学院",
+    degree: "平面设计 学士",
     period: "2013 – 2017",
   },
   {
-    school: "Stanford University",
-    degree: "HCI Certificate, d.school",
+    school: "斯坦福大学",
+    degree: "人机交互证书，d.school",
     period: "2018",
   },
   {
-    school: "Bruno Simon's Three.js Journey",
-    degree: "WebGL & Shaders",
+    school: "Bruno Simon 的 Three.js 课程",
+    degree: "WebGL & 着色器",
     period: "2022",
   },
 ];
@@ -31,7 +31,7 @@ export function Education(): ReactNode {
   return (
     <div className="flex flex-col gap-3">
       <h3 className="text-foreground text-[15px] font-semibold tracking-tight">
-        Education
+        教育背景
       </h3>
       <div className="border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative rounded-4xl border p-2 sm:p-4">
         <ul className="flex flex-col gap-2">

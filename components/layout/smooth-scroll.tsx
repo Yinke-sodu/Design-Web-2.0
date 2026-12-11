@@ -5,13 +5,13 @@ import Lenis from "lenis";
 import { features } from "@/lib/config";
 
 const LENIS_OPTIONS = {
-  duration: 1.6,
-  easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  duration: 0.5,
+  easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -8 * t)),
   orientation: "vertical" as const,
   gestureOrientation: "vertical" as const,
   smoothWheel: true,
   wheelMultiplier: 1,
-  touchMultiplier: 2,
+  touchMultiplier: 1.5,
 };
 
 export function SmoothScroll({

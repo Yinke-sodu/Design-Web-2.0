@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
 
 export const siteConfig = {
-  name: "Portfolio",
+  name: "作品集",
   description:
-    "A modern, accessible portfolio template built with Next.js, Tailwind CSS, and TypeScript.",
+    "一个使用 Next.js、Tailwind CSS 和 TypeScript 构建的现代化、无障碍作品集模板。",
   url: "https://example.com",
   ogImage: "/og-image.png",
   creator: "@yourhandle",
   authors: [
     {
-      name: "Your Name",
+      name: "你的名字",
       url: "https://example.com",
     },
   ],
   keywords: [
-    "portfolio",
-    "personal site",
+    "作品集",
+    "个人网站",
     "Next.js",
     "React",
     "Tailwind CSS",

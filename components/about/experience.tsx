@@ -15,49 +15,49 @@ type Entry = {
 const ENTRIES: Entry[] = [
   {
     company: "Linear",
-    role: "Senior Design Engineer",
-    period: "Mar 2024 – Present",
+    role: "高级设计工程师",
+    period: "2024 年 3 月 – 至今",
     slug: "linear",
     brand: "#5E6AD2",
   },
   {
     company: "Vercel",
-    role: "Product Designer",
-    period: "Aug 2022 – Feb 2024",
+    role: "产品设计师",
+    period: "2022 年 8 月 – 2024 年 2 月",
     slug: "vercel",
     brand: "#0a0a0a",
   },
   {
     company: "Stripe",
-    role: "Design Engineer",
-    period: "Jun 2021 – Jul 2022",
+    role: "设计工程师",
+    period: "2021 年 6 月 – 2022 年 7 月",
     slug: "stripe",
     brand: "#635BFF",
   },
   {
     company: "Figma",
-    role: "UI Engineer",
-    period: "Sep 2019 – May 2021",
+    role: "UI 工程师",
+    period: "2019 年 9 月 – 2021 年 5 月",
     slug: "figma",
     brand: "#A259FF",
   },
   {
     company: "Notion",
-    role: "Product Designer",
-    period: "Jan 2018 – Aug 2019",
+    role: "产品设计师",
+    period: "2018 年 1 月 – 2019 年 8 月",
     slug: "notion",
     brand: "#111111",
   },
   {
     company: "Airbnb",
-    role: "Design Intern",
-    period: "May 2017 – Dec 2017",
+    role: "设计实习生",
+    period: "2017 年 5 月 – 2017 年 12 月",
     slug: "airbnb",
     brand: "#FF5A5F",
   },
   {
-    company: "Freelance",
-    role: "Designer & Developer",
+    company: "自由职业",
+    role: "设计师 & 开发者",
     period: "2015 – 2017",
     brand: "#0AE448",
   },
@@ -78,7 +78,7 @@ export function Experience(): ReactNode {
   return (
     <div className="flex flex-col gap-3">
       <h3 className="text-foreground text-[15px] font-semibold tracking-tight">
-        Experience
+        工作经历
       </h3>
       <div
         className={`border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative overflow-hidden rounded-4xl border px-2 pt-2 sm:px-4 sm:pt-4 ${
@@ -151,7 +151,7 @@ export function Experience(): ReactNode {
                 : "absolute inset-x-0 bottom-0 z-10 py-3 sm:py-4"
             }`}
           >
-            {open ? "Show less" : `Show ${hiddenCount} more`}
+            {open ? "收起" : `展开 ${hiddenCount} 条`}
             <motion.span
               animate={{ rotate: open ? 180 : 0 }}
               transition={{ duration: 0.25 }}
