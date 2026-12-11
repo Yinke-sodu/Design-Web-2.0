@@ -21,7 +21,7 @@ type NavItem = {
 
 const NAV_ITEMS: readonly NavItem[] = [
   { label: "首页", href: "/" },
-  { label: "作品", href: "/projects" },
+  { label: "项目", href: "/projects" },
   { label: "关于", href: "/about" },
 ];
 
@@ -84,9 +84,9 @@ function NavThemeToggle(): ReactNode {
       aria-label={
         mounted
           ? isDark
-            ? "Switch to light theme"
-            : "Switch to dark theme"
-          : "Toggle theme"
+            ? "切换至浅色主题"
+            : "切换至深色主题"
+          : "切换主题"
       }
       aria-pressed={mounted ? isDark : undefined}
       className="focus-ring relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-background ring-1 ring-foreground/8 transition-colors"

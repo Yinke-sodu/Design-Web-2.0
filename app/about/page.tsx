@@ -30,13 +30,13 @@ export default function AboutPage(): ReactNode {
             </h1>
             <div className="mt-8 space-y-6 text-[17px] leading-[1.7] tracking-tight text-foreground/75 sm:text-[18px]">
               <p>
-                一名<strong className="font-semibold text-foreground">产品设计师和前端工程师</strong>，热衷于打造直观、以人为本的数字体验。凭借<strong className="font-semibold text-foreground">视觉工艺</strong>和<strong className="font-semibold text-foreground">交互设计</strong>的背景，我将设计思维与技术执行独特融合，带入每一个项目。
+                我是一名 <strong className="font-semibold text-foreground">产品设计师与前端工程师</strong>，热衷于打造直观、以人为本的数字体验。凭借 <strong className="font-semibold text-foreground">视觉工艺</strong> 和 <strong className="font-semibold text-foreground">交互设计</strong> 的背景，我将设计思维与技术执行独特地融合到每一个项目中。
               </p>
               <p>
-                我对设计的热情始于发现强大工具中往往缺失良好用户体验的问题。这让我将<strong className="font-semibold text-foreground">用户中心设计</strong>视为一种心态和技艺——一种在清晰、创意和功能之间取得平衡的技艺。
+                我对设计的旅程始于意识到强大工具中好的用户体验是多么稀缺。这促使我将 <strong className="font-semibold text-foreground">以用户为中心的设计</strong> 作为一种心态和手艺——在清晰度、创造力和功能性之间取得平衡。
               </p>
               <p>
-                目前我在小型产品团队中担任设计负责人，为<strong className="font-semibold text-foreground">创意专业人士</strong>打造软件。我一直在寻找机会，去<strong className="font-semibold text-foreground">塑造深思熟虑的界面并构建可扩展的设计系统</strong>。
+                目前我在小型产品团队带领设计工作，为 <strong className="font-semibold text-foreground">创意专业人士</strong> 打造软件。我始终在寻找机会，去 <strong className="font-semibold text-foreground">塑造深思熟虑的界面并构建可扩展的设计系统</strong>。
               </p>
             </div>
           </div>

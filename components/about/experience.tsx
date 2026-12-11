@@ -15,49 +15,49 @@ type Entry = {
 const ENTRIES: Entry[] = [
   {
     company: "Linear",
-    role: "高级设计工程师",
-    period: "2024 年 3 月 – 至今",
+    role: "Senior Design Engineer",
+    period: "Mar 2024 – Present",
     slug: "linear",
     brand: "#5E6AD2",
   },
   {
     company: "Vercel",
-    role: "产品设计师",
-    period: "2022 年 8 月 – 2024 年 2 月",
+    role: "Product Designer",
+    period: "Aug 2022 – Feb 2024",
     slug: "vercel",
     brand: "#0a0a0a",
   },
   {
     company: "Stripe",
-    role: "设计工程师",
-    period: "2021 年 6 月 – 2022 年 7 月",
+    role: "Design Engineer",
+    period: "Jun 2021 – Jul 2022",
     slug: "stripe",
     brand: "#635BFF",
   },
   {
     company: "Figma",
-    role: "UI 工程师",
-    period: "2019 年 9 月 – 2021 年 5 月",
+    role: "UI Engineer",
+    period: "Sep 2019 – May 2021",
     slug: "figma",
     brand: "#A259FF",
   },
   {
     company: "Notion",
-    role: "产品设计师",
-    period: "2018 年 1 月 – 2019 年 8 月",
+    role: "Product Designer",
+    period: "Jan 2018 – Aug 2019",
     slug: "notion",
     brand: "#111111",
   },
   {
     company: "Airbnb",
-    role: "设计实习生",
-    period: "2017 年 5 月 – 2017 年 12 月",
+    role: "Design Intern",
+    period: "May 2017 – Dec 2017",
     slug: "airbnb",
     brand: "#FF5A5F",
   },
   {
-    company: "自由职业",
-    role: "设计师 & 开发者",
+    company: "Freelance",
+    role: "Designer & Developer",
     period: "2015 – 2017",
     brand: "#0AE448",
   },
@@ -151,7 +151,7 @@ export function Experience(): ReactNode {
                 : "absolute inset-x-0 bottom-0 z-10 py-3 sm:py-4"
             }`}
           >
-            {open ? "收起" : `展开 ${hiddenCount} 条`}
+            {open ? "收起" : `展开 ${hiddenCount} 个`}
             <motion.span
               animate={{ rotate: open ? 180 : 0 }}
               transition={{ duration: 0.25 }}

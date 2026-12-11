@@ -9,18 +9,18 @@ type Entry = {
 
 const ENTRIES: Entry[] = [
   {
-    school: "罗德岛设计学院",
-    degree: "平面设计 学士",
+    school: "Rhode Island School of Design",
+    degree: "BFA, Graphic Design",
     period: "2013 – 2017",
   },
   {
-    school: "斯坦福大学",
-    degree: "人机交互证书，d.school",
+    school: "Stanford University",
+    degree: "HCI Certificate, d.school",
     period: "2018",
   },
   {
-    school: "Bruno Simon 的 Three.js 课程",
-    degree: "WebGL & 着色器",
+    school: "Bruno Simon's Three.js Journey",
+    degree: "WebGL & Shaders",
     period: "2022",
   },
 ];

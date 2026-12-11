@@ -6,8 +6,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = createMetadata({
-  title: "作品",
-  description: "精选作品与案例展示。",
+  title: "项目",
+  description: "精选作品和案例研究。",
   path: "/projects",
 });
 
@@ -20,7 +20,7 @@ export default function ProjectsPage(): ReactNode {
             近期作品
           </h1>
           <p className="max-w-[33ch] text-[20px] leading-[1.4] tracking-tight text-foreground/65 sm:text-[22px]">
-            一些我特别引以为傲的实验、合作和项目。
+            实验、合作和我特别自豪的已发布项目。
           </p>
         </FadeIn>
       </section>

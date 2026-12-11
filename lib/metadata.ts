@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const siteConfig = {
   name: "作品集",
   description:
-    "一个使用 Next.js、Tailwind CSS 和 TypeScript 构建的现代化、无障碍作品集模板。",
+    "一个基于 Next.js、Tailwind CSS 和 TypeScript 构建的现代化、无障碍作品集模板。",
   url: "https://example.com",
   ogImage: "/og-image.png",
   creator: "@yourhandle",
@@ -20,6 +20,7 @@ export const siteConfig = {
     "React",
     "Tailwind CSS",
     "TypeScript",
+    "设计工程师",
   ],
 } as const;
 
@@ -50,7 +51,7 @@ export const baseMetadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "zh_CN",
     url: siteConfig.url,
     title: siteConfig.name,
     description: siteConfig.description,

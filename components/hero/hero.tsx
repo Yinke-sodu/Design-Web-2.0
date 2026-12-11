@@ -1,56 +1,59 @@
 import type { ReactNode } from "react";
 
 import { HeroCtas } from "./hero-ctas";
-import { FadeIn, ScaleUnblur } from "@/components/ui/motion-primitives";
-import { Lanyard } from "./lanyard";
+import Lanyard from "./lanyard";
+import { FadeIn } from "@/components/ui/motion-primitives";
 
-const PORTRAIT_SRC = "/josh.webp";
-const PORTRAIT_HOVER_SRC = "/josh_wave.webp";
+const PORTRAIT_SRC = "/avatar.png";
 
 export function Hero(): ReactNode {
   return (
-    <section className="relative w-full">
-      <div className="mx-auto w-full max-w-275 px-6 pb-24 sm:px-10 sm:pb-32">
-        <div className="grid grid-cols-1 md:grid-cols-2 md:gap-8">
-          <FadeIn className="flex flex-col gap-4 pt-44 sm:pt-56">
-            <p className="text-[20px] leading-tight tracking-tight font-medium text-foreground">
-              你好
-              <span aria-hidden="true" className="mx-0.5">
-                👋
-              </span>
-              ，我是 Josh
-            </p>
+    <section className="relative h-[70vh] w-full overflow-hidden">
+      {/* Lanyard 全屏铺满，保持与之前完全一致 */}
+      <div className="pointer-events-auto absolute inset-0 z-0 block h-full w-full">
+        <Lanyard
+          frontImage={PORTRAIT_SRC}
+          orientation="portrait"
+          size={0.55}
+          anchor="right"
+          strapLength={0.35}
+          strapColor="#1a1a1a"
+          metal="silver"
+          cornerRadius={0.35}
+          finish="matte"
+          breeze={0.35}
+          damping={0.5}
+          gravity={0.9}
+          interactive={true}
+          intro={true}
+        />
+      </div>
 
-            <h1 className="text-[2.75rem] font-medium leading-[1.05] tracking-tight text-foreground md:text-[2.5rem] lg:text-[3.65rem]">
-              <span className="block whitespace-nowrap">
-                设计工程师 &
-              </span>
-              <span className="block whitespace-nowrap">AI 爱好者</span>
+      <div className="pointer-events-none relative z-10 mx-auto flex h-full w-full max-w-275 items-center px-6 sm:px-10">
+        <FadeIn className="pointer-events-auto flex max-w-[48rem] flex-col items-start gap-10 text-left">
+          {/* 第一行：Yinke + 职业标签 水平排列 */}
+          <div className="flex items-center gap-6 text-[20px] font-[330] leading-[26.5px] tracking-tight text-foreground/60">
+            <span>Yinke</span>
+            <span>设计工程师·AI 探索者</span>
+          </div>
+
+          {/* 大标题：两行字重不同 */}
+          <div className="flex flex-col gap-4">
+            <h1 className="text-[68px] font-[250] leading-[68px] tracking-tight text-foreground">
+              生命终将逝去
             </h1>
+            <h1 className="text-[68px] font-[630] leading-[68px] tracking-tight text-foreground">
+              让爱与艺术永存
+            </h1>
+          </div>
 
-            <p className="max-w-[34ch] text-[22px] leading-[1.4] tracking-tight text-foreground/65">
-              专注于打造宁静、精致、流畅的界面体验。
-            </p>
+          {/* 副标题 */}
+          <p className="max-w-[40ch] text-[20px] font-[330] leading-[26.5px] tracking-tight text-foreground/60">
+            以美为始，以判断为尺，以系统为序。
+          </p>
 
-            <HeroCtas />
-          </FadeIn>
-
-          <ScaleUnblur className="md:col-start-2 md:-mt-56 lg:-mt-44">
-            <div className="relative h-[640px] w-full md:h-[720px] md:max-w-105">
-              <Lanyard
-                frontImage={PORTRAIT_SRC}
-                backImage={PORTRAIT_HOVER_SRC}
-                finish="glossy"
-                metal="silver"
-                strapColor="#111111"
-                cardColor="#ffffff"
-                anchor="center"
-                strapLength={0.7}
-                size={0.5}
-              />
-            </div>
-          </ScaleUnblur>
-        </div>
+          <HeroCtas />
+        </FadeIn>
       </div>
     </section>
   );

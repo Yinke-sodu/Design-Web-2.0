@@ -7,13 +7,13 @@ import type { ReactNode } from "react";
 
 export const metadata: Metadata = createMetadata({
   title: "首页",
-  description: `欢迎来到${siteConfig.name}。${siteConfig.description}`,
+  description: `欢迎来到 ${siteConfig.name}。${siteConfig.description}`,
   path: "/",
 });
 
 export default function HomePage(): ReactNode {
   return (
-    <main id="main-content" className="flex flex-1 flex-col gap-20 sm:gap-28">
+    <main id="main-content" className="flex flex-1 flex-col gap-2 sm:gap-4">
       <Hero />
       <Projects withHeadline viewMoreVisible />
       <ContactCard />
