@@ -1,13 +1,23 @@
+import { BounceCards } from "@/components/about/bounce-cards";
+import { ContactCard } from "@/components/contact/contact-card";
 import { Education } from "@/components/about/education";
 import { Experience } from "@/components/about/experience";
-import { PolaroidStrip } from "@/components/about/polaroid-strip";
+import { FadeIn } from "@/components/ui/motion-primitives";
 import { Skills } from "@/components/about/skills";
 import { Stack } from "@/components/about/stack";
-import { ContactCard } from "@/components/contact/contact-card";
-import { FadeIn } from "@/components/ui/motion-primitives";
 import { createMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+
+const CARD_IMAGES = [
+  { src: "/avatar.png", alt: "Yinke 头像" },
+  { src: "/avatar.png", alt: "Yinke 头像" },
+  { src: "/avatar.png", alt: "Yinke 头像" },
+  { src: "/avatar.png", alt: "Yinke 头像" },
+  { src: "/avatar.png", alt: "Yinke 头像" },
+  { src: "/avatar.png", alt: "Yinke 头像" },
+  { src: "/avatar.png", alt: "Yinke 头像" },
+];
 
 export const metadata: Metadata = createMetadata({
   title: "关于",
@@ -18,25 +28,50 @@ export const metadata: Metadata = createMetadata({
 export default function AboutPage(): ReactNode {
   return (
     <main id="main-content" className="flex flex-1 flex-col">
-      <section className="mx-auto w-full max-w-312 pt-40 sm:pt-56">
-        <PolaroidStrip />
+      <section className="mx-auto w-full max-w-312 pt-16 sm:pt-24">
+        <div className="flex w-full items-center justify-center">
+          <BounceCards
+            images={CARD_IMAGES}
+            containerWidth={700}
+            containerHeight={560}
+            cardSize={200}
+            spread={115}
+            rotation={12}
+            arc={12}
+            animationDelay={0.3}
+            animationStagger={0.08}
+            bounciness={0.65}
+            pushDistance={160}
+            hoverScale={1.08}
+            borderWidth={4}
+            borderColor="#ffffff"
+            radius={22}
+            shadow={true}
+          />
+        </div>
       </section>
 
       <section className="mx-auto w-full max-w-160 px-6 pt-20 pb-16 sm:px-10 sm:pt-28 sm:pb-24">
         <FadeIn delay={0.5}>
           <div className="rounded-4xl border border-foreground/5 bg-foreground/1.5 p-8 sm:p-12 dark:bg-foreground/3">
             <h1 className="font-serif text-[1.75rem] font-medium tracking-tight text-foreground sm:text-[2rem]">
-              你好！我是 <span className="border-b border-foreground/30 pb-0.5">Josh Mercer</span>。
+              你好，我是 <span className="border-b border-foreground/30 pb-0.5">Yinke</span>。
             </h1>
-            <div className="mt-8 space-y-6 text-[17px] leading-[1.7] tracking-tight text-foreground/75 sm:text-[18px]">
+            <div className="mt-8 space-y-6 text-[17px] leading-[1.8] tracking-tight text-foreground/75 sm:text-[18px]">
               <p>
-                我是一名 <strong className="font-semibold text-foreground">产品设计师与前端工程师</strong>，热衷于打造直观、以人为本的数字体验。凭借 <strong className="font-semibold text-foreground">视觉工艺</strong> 和 <strong className="font-semibold text-foreground">交互设计</strong> 的背景，我将设计思维与技术执行独特地融合到每一个项目中。
+                一名专注于数字产品与体验设计的<strong className="font-semibold text-foreground">设计工程师</strong>，也是一位持续探索 <strong className="font-semibold text-foreground">AI 与新技术</strong> 的实践者。
               </p>
               <p>
-                我对设计的旅程始于意识到强大工具中好的用户体验是多么稀缺。这促使我将 <strong className="font-semibold text-foreground">以用户为中心的设计</strong> 作为一种心态和手艺——在清晰度、创造力和功能性之间取得平衡。
+                我关注<strong className="font-semibold text-foreground">审美、交互、产品与技术</strong>之间的联系，喜欢从一个想法出发，通过设计、思考与代码，将抽象的概念转化为真实、可用且有温度的产品。
               </p>
               <p>
-                目前我在小型产品团队带领设计工作，为 <strong className="font-semibold text-foreground">创意专业人士</strong> 打造软件。我始终在寻找机会，去 <strong className="font-semibold text-foreground">塑造深思熟虑的界面并构建可扩展的设计系统</strong>。
+                在设计中，我重视视觉表达与体验细节，也注重<strong className="font-semibold text-foreground">逻辑、秩序和系统性</strong>。相信好的设计不仅是表面的美感，更是对问题的理解、对细节的判断，以及对整体体验的把握。
+              </p>
+              <p>
+                工作之外，我也喜欢摄影、艺术、音乐与阅读，从不同领域汲取灵感，保持对世界的好奇。
+              </p>
+              <p className="pt-2 text-[18px] font-medium text-foreground">
+                审美让事物更美，判断让设计更准，系统让想法成为现实。
               </p>
             </div>
           </div>
