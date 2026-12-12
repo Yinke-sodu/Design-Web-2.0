@@ -95,7 +95,7 @@ export function BounceCards({
     return {
       x: offset * spread,
       y: arc * (offset / reach) ** 2,
-      rotate: rotation * PATTERN[i % PATTERN.length],
+      rotate: rotation * (PATTERN[i % PATTERN.length] ?? 0),
     };
   });
   const settings = {
@@ -194,6 +194,7 @@ export function BounceCards({
         if (!el) continue;
         const card = body(i);
         const slot = s.slots[i];
+        if (!slot) continue;
         const appeared =
           reduce || state.time - card.born >= s.delay + i * s.stagger;
         let targetX = slot.x;
@@ -270,6 +271,7 @@ export function BounceCards({
       });
       if (best < 0) return -1;
       const slot = s.slots[best];
+      if (!slot) return -1;
       const half = s.cardSize / 2;
       if (Math.abs(py - slot.y) > half + 12 || distance > half + 12) return -1;
       if (

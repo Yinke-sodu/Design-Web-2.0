@@ -225,23 +225,24 @@ const AnimatedContent = ({
         return;
       }
 
-      ScrollTrigger.create({
+      const stConfig: Record<string, unknown> = {
         trigger: el,
         scroller,
         start,
         once,
         onEnter: () => tl.play(),
-        onLeaveBack: once
-          ? undefined
-          : () => {
-              if (mask)
-                gsap.set(targets, {
-                  maskImage: mask,
-                  webkitMaskImage: mask,
-                });
-              tl.reverse();
-            },
-      });
+      };
+      if (!once) {
+        stConfig.onLeaveBack = () => {
+          if (mask)
+            gsap.set(targets, {
+              maskImage: mask,
+              webkitMaskImage: mask,
+            });
+          tl.reverse();
+        };
+      }
+      ScrollTrigger.create(stConfig as any);
     }, el);
 
     return () => ctx.revert();

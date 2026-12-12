@@ -303,12 +303,12 @@ const toPx = (value: string | number) => (typeof value === "number" ? `${value}p
 const parseColor = (value: string) => {
   const text = String(value || "").trim();
   const hex = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(text);
-  if (hex) {
+  if (hex && hex[1]) {
     const full = hex[1].length === 3 ? hex[1].replace(/./g, (digit) => digit + digit) : hex[1];
     return [0, 2, 4].map((index) => parseInt(full.slice(index, index + 2), 16) / 255);
   }
   const rgb = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(text);
-  if (rgb) return [rgb[1], rgb[2], rgb[3]].map((channel) => clamp(parseFloat(channel) / 255, 0, 1));
+  if (rgb && rgb[1] && rgb[2] && rgb[3]) return [rgb[1], rgb[2], rgb[3]].map((channel) => clamp(parseFloat(channel) / 255, 0, 1));
   return [1, 1, 1];
 };
 
@@ -842,7 +842,7 @@ const ReflectiveCard = ({
     "--rc-pad": `${Math.round(clamp(corner * 0.8, 16, 22))}px`,
     "--rc-tile-radius": `${Math.round(clamp(corner * 0.5, 8, 14))}px`,
     "--rc-status": statusColor,
-  } as React.CSSProperties;
+  } as unknown as React.CSSProperties;
 
   return (
     <div
@@ -928,7 +928,12 @@ interface Renderer {
     glare: number;
     pointerX: number;
     pointerY: number;
-    settings: typeof settings;
+    settings: {
+      tint: number[]; metalness: number; roughness: number; blurStrength: number;
+      grayscale: number; warp: number; warpScale: number; shine: number;
+      bevel: number; glare: number; enableTilt: boolean; tiltStrength: number;
+      radius: number; theme: number; intro: boolean;
+    };
   }) => void;
   dispose: () => void;
 }
@@ -1007,7 +1012,7 @@ function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
   const blurY = createTarget();
   const rotation = new Float32Array(9);
 
-  const pass = (target: { framebuffer: WebGLFramebuffer } | null, program: { program: WebGLProgram; uniforms: Record<string, WebGLUniformLocation | null> }) => {
+  const pass = (target: { framebuffer: WebGLFramebuffer; width: number; height: number } | null, program: { program: WebGLProgram; uniforms: Record<string, WebGLUniformLocation | null> }) => {
     gl.bindFramebuffer(gl.FRAMEBUFFER, target ? target.framebuffer : null);
     gl.viewport(0, 0, target ? target.width : canvas.width, target ? target.height : canvas.height);
     gl.useProgram(program.program);
@@ -1057,29 +1062,29 @@ function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
     const total = 1 - (1 - video.mix) * (1 - cam.mix);
     const camWeight = total > 0 ? cam.mix / total : 0;
 
-    let u = pass(capture, captureProgram!);
+    let u = pass(capture, captureProgram!) as Record<string, WebGLUniformLocation | null>;
     bind(0, textures.video);
     bind(1, textures.cam);
-    gl.uniform1i(u.uVideo, 0);
-    gl.uniform1i(u.uCam, 1);
-    gl.uniform4fv(u.uVideoMap, video.ready ? coverMap(video.width, video.height, aspect, false) : [1, 1, 0, 0]);
-    gl.uniform4fv(u.uCamMap, cam.ready ? coverMap(cam.width, cam.height, aspect, true) : [1, 1, 0, 0]);
-    gl.uniform2f(u.uWeights, video.ready && total > 0 ? 1 - camWeight : 0, cam.ready ? camWeight : 0);
-    gl.uniform2f(u.uLod, video.ready ? lodFor(video.width, video.height, envWidth, aspect) : 0, cam.ready ? lodFor(cam.width, cam.height, envWidth, aspect) : 0);
+    gl.uniform1i((u as any).uVideo, 0);
+    gl.uniform1i((u as any).uCam, 1);
+    gl.uniform4fv((u as any).uVideoMap, video.ready ? coverMap(video.width, video.height, aspect, false) : [1, 1, 0, 0]);
+    gl.uniform4fv((u as any).uCamMap, cam.ready ? coverMap(cam.width, cam.height, aspect, true) : [1, 1, 0, 0]);
+    gl.uniform2f((u as any).uWeights, video.ready && total > 0 ? 1 - camWeight : 0, cam.ready ? camWeight : 0);
+    gl.uniform2f((u as any).uLod, video.ready ? lodFor(video.width, video.height, envWidth, aspect) : 0, cam.ready ? lodFor(cam.width, cam.height, envWidth, aspect) : 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     u = pass(blurX, blurProgram!);
     bind(0, capture.texture);
-    gl.uniform1i(u.uTexture, 0);
-    gl.uniform2f(u.uStep, 1 / envWidth, 0);
-    gl.uniform1f(u.uSigma, blur * envScale);
+    gl.uniform1i((u as any).uTexture, 0);
+    gl.uniform2f((u as any).uStep, 1 / envWidth, 0);
+    gl.uniform1f((u as any).uSigma, blur * envScale);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     u = pass(blurY, blurProgram!);
     bind(0, blurX.texture);
-    gl.uniform1i(u.uTexture, 0);
-    gl.uniform2f(u.uStep, 0, 1 / envHeight);
-    gl.uniform1f(u.uSigma, (blur * (1 + 1.5 * roughness) + 10 * roughness) * envScale);
+    gl.uniform1i((u as any).uTexture, 0);
+    gl.uniform2f((u as any).uStep, 0, 1 / envHeight);
+    gl.uniform1f((u as any).uSigma, (blur * (1 + 1.5 * roughness) + 10 * roughness) * envScale);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
@@ -1092,25 +1097,25 @@ function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
 
     const u = pass(null, plateProgram!);
     bind(0, blurY.texture);
-    gl.uniform1i(u.uEnv, 0);
-    gl.uniform2f(u.uEnvSize, blurY.width, blurY.height);
-    gl.uniform2f(u.uSize, width, height);
-    gl.uniform1f(u.uRadius, settings.radius);
-    gl.uniform1f(u.uScale, canvas.width / Math.max(1, width));
-    gl.uniformMatrix3fv(u.uRotate, false, rotation);
-    gl.uniform1f(u.uCapture, amount);
-    gl.uniform1f(u.uBlur, settings.blurStrength);
-    gl.uniform1f(u.uRough, settings.roughness);
-    gl.uniform1f(u.uMetal, settings.metalness);
-    gl.uniform3fv(u.uTint, settings.tint);
-    gl.uniform1f(u.uGray, settings.grayscale);
-    gl.uniform1f(u.uWarp, settings.warp);
-    gl.uniform1f(u.uWarpScale, settings.warpScale);
-    gl.uniform1f(u.uShine, settings.shine);
-    gl.uniform1f(u.uBevel, settings.bevel);
-    gl.uniform1f(u.uGlare, glare);
-    gl.uniform2f(u.uPointer, pointerX, pointerY);
-    gl.uniform1f(u.uTheme, settings.theme);
+    gl.uniform1i((u as any).uEnv, 0);
+    gl.uniform2f((u as any).uEnvSize, blurY.width, blurY.height);
+    gl.uniform2f((u as any).uSize, width, height);
+    gl.uniform1f((u as any).uRadius, settings.radius);
+    gl.uniform1f((u as any).uScale, canvas.width / Math.max(1, width));
+    gl.uniformMatrix3fv((u as any).uRotate, false, rotation);
+    gl.uniform1f((u as any).uCapture, amount);
+    gl.uniform1f((u as any).uBlur, settings.blurStrength);
+    gl.uniform1f((u as any).uRough, settings.roughness);
+    gl.uniform1f((u as any).uMetal, settings.metalness);
+    gl.uniform3fv((u as any).uTint, settings.tint);
+    gl.uniform1f((u as any).uGray, settings.grayscale);
+    gl.uniform1f((u as any).uWarp, settings.warp);
+    gl.uniform1f((u as any).uWarpScale, settings.warpScale);
+    gl.uniform1f((u as any).uShine, settings.shine);
+    gl.uniform1f((u as any).uBevel, settings.bevel);
+    gl.uniform1f((u as any).uGlare, glare);
+    gl.uniform2f((u as any).uPointer, pointerX, pointerY);
+    gl.uniform1f((u as any).uTheme, settings.theme);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 

@@ -64,7 +64,6 @@ const SIZES = {
 } as const;
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
-const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 export default function PillNav({
   items,
@@ -79,7 +78,6 @@ export default function PillNav({
   const trackRef = useRef<HTMLDivElement>(null);
   const glideRef = useRef<HTMLSpanElement>(null);
   const inkRef = useRef<HTMLDivElement>(null);
-  const dotRef = useRef<HTMLSpanElement>(null);
   const slotRefs = useRef<(HTMLLIElement | null)[]>([]);
   const engineRef = useRef<{
     enter: (i: number, e: React.PointerEvent) => void;

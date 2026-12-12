@@ -43,7 +43,7 @@ export function ContactCard(): ReactNode {
           roughness={0.15}
           blurStrength={5}
           bevel={4}
-          style={{ "--rc-width": "100%" }}
+          style={{ "--rc-width": "100%" } as React.CSSProperties}
         >
           <div className="flex h-full w-full gap-8 p-8 md:gap-10 md:p-10">
             {/* 左半：文案 + CTA */}
@@ -113,40 +113,4 @@ export function ContactCard(): ReactNode {
   );
 }
 
-function SocialIcon({
-  href,
-  label,
-  lucideIcon: LucideIcon,
-  imageSrc,
-}: {
-  href: string;
-  label: string;
-  lucideIcon?: React.ComponentType<{ className?: string; strokeWidth?: number }>;
-  imageSrc?: string;
-}): ReactNode {
-  const isExternal = href.startsWith("http");
-  const props = isExternal
-    ? { target: "_blank", rel: "noopener noreferrer" }
-    : {};
-  return (
-    <Link
-      href={href}
-      aria-label={label}
-      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/5 text-white/70 transition-colors hover:bg-white/15 hover:text-white"
-      {...props}
-    >
-      {LucideIcon ? (
-        <LucideIcon className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-      ) : imageSrc ? (
-        <Image
-          src={imageSrc}
-          alt=""
-          width={14}
-          height={14}
-          aria-hidden="true"
-          className="max-h-[14px] max-w-[14px] object-contain brightness-0 invert"
-        />
-      ) : null}
-    </Link>
-  );
-}
+// SocialIcon removed (unused after QR cover redesign)

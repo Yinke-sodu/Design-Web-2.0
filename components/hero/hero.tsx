@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { HeroCtas } from "./hero-ctas";
-import Lanyard from "./lanyard";
+import Lanyard from "./lanyard.jsx";
 import { FadeIn } from "@/components/ui/motion-primitives";
 
 const PORTRAIT_SRC = "/avatar.png";
@@ -13,11 +13,14 @@ export function Hero(): ReactNode {
       <div className="pointer-events-auto absolute inset-0 z-0 block h-full w-full">
         <Lanyard
           frontImage={PORTRAIT_SRC}
+          backImage={PORTRAIT_SRC}
+          style={{}}
           orientation="portrait"
           size={0.55}
           anchor="right"
           strapLength={0.35}
           strapColor="#1a1a1a"
+          strapImage={undefined as unknown as string}
           metal="silver"
           cornerRadius={0.35}
           finish="matte"
