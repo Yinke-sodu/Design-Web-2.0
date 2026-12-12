@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 const EMAIL = "hello@example.com";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function ContactButton(): ReactNode {
+export function ContactButton({ className = "" }: { className?: string }): ReactNode {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -46,7 +46,7 @@ export function ContactButton(): ReactNode {
         copied ? "邮箱已复制" : open ? `复制 ${EMAIL}` : "显示邮箱"
       }
       transition={{ layout: { duration: 0.55, ease: EASE } }}
-      className="focus-ring relative inline-flex h-11 cursor-pointer items-center justify-center rounded-full bg-foreground px-5 text-sm font-medium text-background"
+      className={`focus-ring relative inline-flex h-11 cursor-pointer items-center justify-center rounded-full bg-foreground px-5 text-sm font-medium text-background ${className}`}
     >
       <motion.span
         layout="position"

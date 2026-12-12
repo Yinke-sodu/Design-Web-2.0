@@ -1,8 +1,8 @@
+import AnimatedContent from "@/components/ui/animated-content";
 import { BounceCards } from "@/components/about/bounce-cards";
 import { ContactCard } from "@/components/contact/contact-card";
 import { Education } from "@/components/about/education";
 import { Experience } from "@/components/about/experience";
-import { FadeIn } from "@/components/ui/motion-primitives";
 import { Skills } from "@/components/about/skills";
 import { Stack } from "@/components/about/stack";
 import { createMetadata } from "@/lib/metadata";
@@ -28,31 +28,33 @@ export const metadata: Metadata = createMetadata({
 export default function AboutPage(): ReactNode {
   return (
     <main id="main-content" className="flex flex-1 flex-col">
-      <section className="mx-auto w-full max-w-312 pt-16 sm:pt-24">
-        <div className="flex w-full items-center justify-center">
-          <BounceCards
-            images={CARD_IMAGES}
-            containerWidth={700}
-            containerHeight={560}
-            cardSize={200}
-            spread={115}
-            rotation={12}
-            arc={12}
-            animationDelay={0.3}
-            animationStagger={0.08}
-            bounciness={0.65}
-            pushDistance={160}
-            hoverScale={1.08}
-            borderWidth={4}
-            borderColor="#ffffff"
-            radius={22}
-            shadow={true}
-          />
-        </div>
-      </section>
+      <AnimatedContent distance={60} direction="vertical" duration={0.8} trigger="mount" delay={0.1}>
+        <section className="mx-auto w-full max-w-312 pt-16 sm:pt-24">
+          <div className="flex w-full items-center justify-center">
+            <BounceCards
+              images={CARD_IMAGES}
+              containerWidth={700}
+              containerHeight={560}
+              cardSize={200}
+              spread={115}
+              rotation={12}
+              arc={12}
+              animationDelay={0.3}
+              animationStagger={0.08}
+              bounciness={0.65}
+              pushDistance={160}
+              hoverScale={1.08}
+              borderWidth={4}
+              borderColor="#ffffff"
+              radius={22}
+              shadow={true}
+            />
+          </div>
+        </section>
+      </AnimatedContent>
 
-      <section className="mx-auto w-full max-w-160 px-6 pt-20 pb-16 sm:px-10 sm:pt-28 sm:pb-24">
-        <FadeIn delay={0.5}>
+      <AnimatedContent distance={80} direction="vertical" duration={0.8} delay={0.1}>
+        <section className="mx-auto w-full max-w-160 px-6 pt-20 pb-16 sm:px-10 sm:pt-28 sm:pb-24">
           <div className="rounded-4xl border border-foreground/5 bg-foreground/1.5 p-8 sm:p-12 dark:bg-foreground/3">
             <h1 className="font-serif text-[1.75rem] font-medium tracking-tight text-foreground sm:text-[2rem]">
               你好，我是 <span className="border-b border-foreground/30 pb-0.5">Yinke</span>。
@@ -75,21 +77,23 @@ export default function AboutPage(): ReactNode {
               </p>
             </div>
           </div>
-        </FadeIn>
-      </section>
+        </section>
+      </AnimatedContent>
 
-      <section className="mx-auto w-full max-w-[40rem] px-6 pb-20 sm:px-10 sm:pb-28">
-        <FadeIn delay={0.1}>
+      <AnimatedContent distance={80} direction="vertical" duration={0.8} delay={0.15}>
+        <section className="mx-auto w-full max-w-[40rem] px-6 pb-20 sm:px-10 sm:pb-28">
           <div className="flex flex-col gap-10">
             <Experience />
             <Education />
             <Skills />
             <Stack />
           </div>
-        </FadeIn>
-      </section>
+        </section>
+      </AnimatedContent>
 
-      <ContactCard />
+      <AnimatedContent distance={80} direction="vertical" duration={0.8} delay={0.2}>
+        <ContactCard />
+      </AnimatedContent>
       <div className="h-12 sm:h-16" />
     </main>
   );

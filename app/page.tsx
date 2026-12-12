@@ -1,3 +1,4 @@
+import AnimatedContent from "@/components/ui/animated-content";
 import { ContactCard } from "@/components/contact/contact-card";
 import { Hero } from "@/components/hero/hero";
 import { Projects } from "@/components/projects/projects";
@@ -15,8 +16,12 @@ export default function HomePage(): ReactNode {
   return (
     <main id="main-content" className="flex flex-1 flex-col gap-2 sm:gap-4">
       <Hero />
-      <Projects withHeadline viewMoreVisible />
-      <ContactCard />
+      <AnimatedContent distance={80} direction="vertical" duration={0.8} delay={0.1}>
+        <Projects withHeadline viewMoreVisible />
+      </AnimatedContent>
+      <AnimatedContent distance={80} direction="vertical" duration={0.8} delay={0.15}>
+        <ContactCard />
+      </AnimatedContent>
       <div className="h-12 sm:h-16" />
     </main>
   );

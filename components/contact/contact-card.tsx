@@ -1,73 +1,113 @@
-import { Mail } from "lucide-react";
+"use client";
+
+import { Check, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import type { ReactNode } from "react";
 
-import { ContactCardCtas } from "./contact-card-ctas";
+import ReflectiveCard from "./reflective-card";
 import { FadeIn } from "@/components/ui/motion-primitives";
-import { ShaderFlow } from "../shaders/shader-flow";
 
-const CARD_FADE_MASK =
-  "radial-gradient(ellipse 90% 110% at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 40%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0.4) 90%, rgba(0,0,0,0.15) 100%)";
+const EMAIL = "hello@example.com";
 
 export function ContactCard(): ReactNode {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async (): Promise<void> => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = EMAIL;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch {}
+      document.body.removeChild(ta);
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1600);
+  };
+
   return (
     <section className="mx-auto my-12 w-full max-w-275 px-6 sm:my-20 sm:px-10">
       <FadeIn>
-        <div className="relative w-full overflow-hidden rounded-4xl border border-foreground/8 bg-background p-1.5 shadow-sm">
-          <div className="relative w-full overflow-hidden rounded-[1.6rem]">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-45 dark:opacity-25"
-              style={{
-                WebkitMaskImage: CARD_FADE_MASK,
-                maskImage: CARD_FADE_MASK,
-              }}
-            >
-              <ShaderFlow scale={3} brightness={3}/>
-            </div>
-
-            <div className="relative grid gap-8 p-6 sm:gap-10 sm:p-7 md:grid-cols-[1.2fr_1fr] md:items-stretch md:gap-6 md:p-6">
-              <div className="flex flex-col gap-5">
-                <h2 className="font-serif text-[2.25rem] font-medium leading-[1.05] tracking-tight text-foreground sm:text-[2.75rem] lg:text-[3.25rem]">
+        {/* 横版玻璃卡片 */}
+        <ReflectiveCard
+          width={100}
+          height={320}
+          radius={28}
+          theme="dark"
+          tint="#ffffff"
+          metalness={1}
+          roughness={0.15}
+          blurStrength={5}
+          bevel={4}
+          style={{ "--rc-width": "100%" }}
+        >
+          <div className="flex h-full w-full gap-8 p-8 md:gap-10 md:p-10">
+            {/* 左半：文案 + CTA */}
+            <div className="flex flex-1 flex-col justify-between gap-4">
+              <div className="flex flex-col gap-3">
+                <h2 className="font-serif text-[1.75rem] font-medium leading-[1.05] tracking-tight text-white sm:text-[2rem]">
                   保持联系
                 </h2>
-                <p className="max-w-[29ch] text-[18px] leading-[1.4] tracking-tight text-foreground/65 sm:text-[22px] mb-6">
+                <p className="max-w-[28ch] text-[15px] leading-[1.45] tracking-tight text-white/60">
                   我很乐意讨论新的项目、创意想法，或成为你愿景的一部分。随时联系我！
                 </p>
-                <ContactCardCtas />
               </div>
 
-              <div className="border-foreground/8 flex flex-col items-center justify-center gap-6 rounded-[1.1rem] border bg-background p-6 sm:p-8">
-                <div className="flex items-center gap-3 opacity-75">
-                  <SocialIcon
-                    href="mailto:hello@example.com"
-                    label="Email"
-                    lucideIcon={Mail}
-                  />
-                  <SocialIcon
-                    href="https://www.linkedin.com"
-                    label="LinkedIn"
-                    imageSrc="/linkedin.svg"
-                  />
-                  <SocialIcon
-                    href="https://x.com"
-                    label="X"
-                    imageSrc="/x.svg"
-                  />
-                </div>
-                <div className="flex flex-col items-center gap-1 text-center">
-                  <p className="text-[13px] tracking-tight text-foreground/70">
-                    2026 &copy; 基于 Next.js 构建
-                  </p>
-                  <p className="text-[12px] tracking-tight text-foreground/45">
-                    By React Bits Pro
-                  </p>
-                </div>
+              {/* CTA 按钮 */}
+              <div className="mt-2 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium !text-neutral-900 transition-colors hover:bg-white/90"
+                >
+                  {copied ? (
+                    <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  ) : (
+                    <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  )}
+                  {copied ? "已复制" : "联系我"}
+                </button>
+                <Link
+                  href="#projects"
+                  className="group inline-flex h-11 items-center gap-2 rounded-full border border-white/12 bg-white/5 px-5 text-sm font-medium text-white transition-colors hover:bg-white/15"
+                >
+                  查看我的作品
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="transition-transform duration-300 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </Link>
               </div>
             </div>
+
+            {/* 右半：书封面 */}
+            <div className="flex w-[200px] shrink-0 items-center justify-center">
+              <Image
+                src="/book-cover.jpg"
+                alt="书封面"
+                width={160}
+                height={160}
+                className="block rounded-md shadow-lg"
+              />
+            </div>
           </div>
-        </div>
+        </ReflectiveCard>
       </FadeIn>
     </section>
   );
@@ -92,7 +132,7 @@ function SocialIcon({
     <Link
       href={href}
       aria-label={label}
-      className="border-foreground/8 hover:border-foreground/15 focus-ring inline-flex h-11 w-11 items-center justify-center rounded-xl border bg-background text-foreground/70 transition-colors hover:text-foreground"
+      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/5 text-white/70 transition-colors hover:bg-white/15 hover:text-white"
       {...props}
     >
       {LucideIcon ? (
@@ -104,7 +144,7 @@ function SocialIcon({
           width={14}
           height={14}
           aria-hidden="true"
-          className="max-h-[14px] max-w-[14px] object-contain dark:invert"
+          className="max-h-[14px] max-w-[14px] object-contain brightness-0 invert"
         />
       ) : null}
     </Link>

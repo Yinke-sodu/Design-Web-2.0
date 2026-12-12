@@ -89,7 +89,7 @@ function NavThemeToggle(): ReactNode {
           : "切换主题"
       }
       aria-pressed={mounted ? isDark : undefined}
-      className="focus-ring relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-background ring-1 ring-foreground/8 transition-colors"
+      className="focus-ring relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-foreground/8"
     >
       <span aria-hidden="true" className="relative h-4 w-4">
         <Sun
@@ -154,52 +154,56 @@ export function Nav(): ReactNode {
       aria-label="Primary"
       className="fixed left-1/2 top-6 z-50 -translate-x-1/2"
     >
-      <div className="flex items-center gap-1 rounded-full bg-background p-1.5 shadow-sm border border-foreground/8">
-        <ul ref={listRef} className="relative flex items-center gap-1">
-          {pillRect && (
-            <motion.span
-              aria-hidden="true"
-              initial={false}
-              animate={{ x: pillRect.x, width: pillRect.width }}
-              transition={
-                hasMeasured
-                  ? { type: "spring", stiffness: 380, damping: 32 }
-                  : { duration: 0 }
-              }
-              style={{ left: 0, top: 0, bottom: 0 }}
-              className="absolute rounded-full bg-foreground/5 ring-1 ring-foreground/8"
-            />
-          )}
-          {NAV_ITEMS.map((item, index) => {
-            const isActive = index === activeIndex;
-            return (
-              <li
-                key={item.href}
-                ref={(el) => {
-                  itemRefs.current[index] = el;
-                }}
-                className="relative"
-              >
-                <Link
-                  href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className="focus-ring relative inline-flex cursor-pointer items-center justify-center rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-300"
+      <div className="flex items-center gap-2">
+        <div className="flex items-center rounded-full border border-foreground/8 bg-background/70 p-1.5 backdrop-blur-xl">
+          <ul ref={listRef} className="relative flex items-center gap-1">
+            {pillRect && (
+              <motion.span
+                aria-hidden="true"
+                initial={false}
+                animate={{ x: pillRect.x, width: pillRect.width }}
+                transition={
+                  hasMeasured
+                    ? { type: "spring", stiffness: 380, damping: 32 }
+                    : { duration: 0 }
+                }
+                style={{ left: 0, top: 0, bottom: 0 }}
+                className="absolute rounded-full bg-foreground/5 ring-1 ring-foreground/8"
+              />
+            )}
+            {NAV_ITEMS.map((item, index) => {
+              const isActive = index === activeIndex;
+              return (
+                <li
+                  key={item.href}
+                  ref={(el) => {
+                    itemRefs.current[index] = el;
+                  }}
+                  className="relative"
                 >
-                  <span
-                    className={
-                      isActive
-                        ? "relative z-10 text-foreground"
-                        : "relative z-10 text-foreground/60 hover:text-foreground"
-                    }
+                  <Link
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    className="focus-ring relative inline-flex cursor-pointer items-center justify-center rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-150"
                   >
-                    {item.label}
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-        <NavThemeToggle />
+                    <span
+                      className={
+                        isActive
+                          ? "relative z-10 text-foreground"
+                          : "relative z-10 text-foreground/60 hover:text-foreground"
+                      }
+                    >
+                      {item.label}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <div className="flex items-center rounded-full border border-foreground/8 bg-background/70 p-1.5 backdrop-blur-xl">
+          <NavThemeToggle />
+        </div>
       </div>
     </nav>
   );
