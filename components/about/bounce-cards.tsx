@@ -89,7 +89,7 @@ export function BounceCards({
   const middle = (count - 1) / 2;
   const reach = Math.max(1, middle);
   const slots = cards.map((_, i) => {
-    const custom = transformStyles ? parseTransform(transformStyles[i]) : null;
+    const custom = transformStyles && transformStyles[i] ? parseTransform(transformStyles[i]) : null;
     if (custom) return custom;
     const offset = i - middle;
     return {
