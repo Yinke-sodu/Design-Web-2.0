@@ -1187,11 +1187,26 @@ const Lanyard = ({
       body.angular.addScaledVector(up, FLIP_SPIN * direction);
     };
 
+    let placeAudio = null;
+    const playPlaceSound = () => {
+      if (typeof window === 'undefined') return;
+      if (!placeAudio) {
+        placeAudio = new Audio('/sounds/lanyard-place.wav');
+        placeAudio.preload = 'auto';
+        placeAudio.volume = 0.6;
+      }
+      try {
+        placeAudio.currentTime = 0;
+        placeAudio.play().catch(() => {});
+      } catch {}
+    };
+
     const onPointerDown = event => {
       if (!settingsRef.current.interactive || event.button > 0) return;
       toPointer(event);
       const hit = pickCard();
       if (!hit) return;
+      playPlaceSound();
       sim.grab = {
         local: hit.point.clone().sub(sim.body.position).applyQuaternion(sim.body.quaternion.clone().invert()),
         rotation: sim.body.quaternion.clone(),

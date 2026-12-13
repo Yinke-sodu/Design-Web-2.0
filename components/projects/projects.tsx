@@ -1,3 +1,4 @@
+"use client";
 import {
   ArrowRight,
   Bot,
@@ -31,6 +32,9 @@ type Project = {
   imageAlt: string;
 };
 
+const FIGMA_IMAGE = "/images/geak-ai-cards.png";
+const FIGMA_RATIO = 1200 / 673;
+
 const PROJECTS: Project[] = [
   {
     id: "loom",
@@ -41,9 +45,8 @@ const PROJECTS: Project[] = [
     description:
       "我设计了 Loom——一个专注的写作界面，让想法、编辑和草稿共存，没有聊天式的杂乱干扰。",
     meta: "设计工程师，2024",
-    imageRatio: 752 / 497,
-    image:
-      "https://cdn.dribbble.com/userupload/46128964/file/b92b9d268dd928642ca94bd49e32923a.jpg?resize=752x497&vertical=center",
+    imageRatio: FIGMA_RATIO,
+    image: FIGMA_IMAGE,
     imageAlt: "Loom AI 写作伴侣界面",
   },
   {
@@ -54,9 +57,8 @@ const PROJECTS: Project[] = [
     description:
       "从身份标识、营销站点到小型产品界面，每一个触点都让人感觉从容自信。",
     meta: "产品与品牌设计师，2025",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/24599416/file/original-1ae5075dcd129aebb16bdbca24b41ac7.png?resize=1024x768&vertical=center",
+    imageRatio: FIGMA_RATIO,
+    image: FIGMA_IMAGE,
     imageAlt: "Atlas Studio 品牌与产品冲刺界面",
   },
   {
@@ -67,9 +69,8 @@ const PROJECTS: Project[] = [
     description:
       "每周摘要将原始产品数据转化为简洁的叙述。让你在周日清晨伴着咖啡阅读。",
     meta: "创始人 & 设计师，2024",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/47357856/file/75841fa59f32f05ca6c5ddf02d08dfe6.png?resize=1024x768&vertical=center",
+    imageRatio: FIGMA_RATIO,
+    image: FIGMA_IMAGE,
     imageAlt: "Rhythm 沉静分析界面",
   },
   {
@@ -81,9 +82,8 @@ const PROJECTS: Project[] = [
     description:
       "我主导了课程预约体验的重新设计，将流失率降低了一半，让课程表像日历一样让人愿意打开。",
     meta: "首席设计师，2023",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/43955214/file/original-d4cde1de803e84b97d8892e3444c04b0.png?resize=1024x768&vertical=center",
+    imageRatio: FIGMA_RATIO,
+    image: FIGMA_IMAGE,
     imageAlt: "Groove 音乐学校预约流程界面",
   },
   {
@@ -95,9 +95,8 @@ const PROJECTS: Project[] = [
     description:
       "捕捉语录、标记模式、在一处综合主题。界面尽量简洁，让思考得以发生。",
     meta: "设计工程师，2024",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/30310902/file/original-621e7fe47be9d11ee14544456c693bec.png?resize=1024x768&vertical=center",
+    imageRatio: FIGMA_RATIO,
+    image: FIGMA_IMAGE,
     imageAlt: "Fieldnote 口袋式研究工具界面",
   },
   {
@@ -108,9 +107,8 @@ const PROJECTS: Project[] = [
     description:
       "探索 AI 聊天如何摆脱终端感，变得更像和一个好奇的朋友聊天。",
     meta: "独立项目，2025",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/16560717/file/original-c6f745d50302d66609bfe080f99f5396.png?resize=1024x768&vertical=center",
+    imageRatio: FIGMA_RATIO,
+    image: FIGMA_IMAGE,
     imageAlt: "Talkback 更友好的 AI 聊天界面",
   },
 ];
@@ -172,50 +170,59 @@ function ProjectCard({
   project: Project;
   index: number;
 }): ReactNode {
-  const Icon = project.icon;
   return (
     <FadeIn
       delay={Math.min(index * 0.06, 0.3)}
       className="mb-6 break-inside-avoid md:mb-7"
     >
-      <article className="project-card flex cursor-pointer flex-col gap-4 rounded-3xl border border-foreground/8 bg-background p-3 sm:p-3.5">
-        <header className="flex items-center gap-2.5 px-1 pt-2">
-          <span className="border-foreground/10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-background">
-            <Icon className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
-          </span>
-          <span className="text-sm font-medium tracking-tight text-foreground">
-            {project.iconLabel}
-          </span>
-        </header>
-
+      <article
+        className="project-card flex cursor-pointer flex-col gap-4 rounded-2xl bg-[#fafafa] p-3 sm:p-3.5"
+      >
         <div
-          className="project-card__image ring-foreground/5 relative w-full overflow-hidden rounded-2xl bg-foreground/5 ring-1"
+          className="project-card__image relative w-full overflow-hidden rounded-lg bg-[#f0f0f0]"
           style={{ aspectRatio: project.imageRatio }}
         >
-          <div className="project-card__image-inner">
-            <Image
-              src={project.image}
-              alt={project.imageAlt}
-              fill
-              sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"
-              className="object-cover"
-              priority={index < 2}
-            />
+          {/* 底层：散开的三张卡片 */}
+          <div className="project-card__stack">
+            <div className="project-card__layer project-card__layer--left">
+              <Image
+                src="/images/geak/card-2.png"
+                alt="GEAK AI 聊天界面"
+                fill
+                sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"
+                className="object-contain p-[3%]"
+              />
+            </div>
+            <div className="project-card__layer project-card__layer--center">
+              <Image
+                src="/images/geak/card-1.png"
+                alt="GEAK AI 管家界面"
+                fill
+                sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"
+                className="object-contain p-[3%]"
+                priority={index < 2}
+              />
+            </div>
+            <div className="project-card__layer project-card__layer--right">
+              <Image
+                src="/images/geak/card-3.png"
+                alt="GEAK AI 知识库界面"
+                fill
+                sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"
+                className="object-contain p-[3%]"
+              />
+            </div>
           </div>
         </div>
 
-        <div className="flex flex-col gap-2.5 px-1 pb-1">
-          <h3 className="text-[20px] font-medium leading-[1.2] tracking-tight text-foreground sm:text-[22px]">
-            {project.title}
+        <div className="flex flex-col gap-1.5 px-2 pb-2">
+          <h3 className="text-[24px] font-normal leading-[1.33] tracking-tight text-foreground">
+            {project.iconLabel}
           </h3>
-          <p className="text-[14px] leading-normal tracking-tight text-foreground/65 sm:text-[15px]">
-            {project.description}
+          <p className="text-[16px] font-normal leading-[1.375] tracking-tight text-foreground/60">
+            {project.title}
           </p>
         </div>
-
-        <p className="px-1 pb-2 text-[12px] tracking-tight text-foreground/50">
-          {project.meta}
-        </p>
       </article>
     </FadeIn>
   );
