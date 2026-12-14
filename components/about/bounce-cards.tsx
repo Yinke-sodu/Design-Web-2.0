@@ -4,6 +4,21 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 import "./bounce-cards.css";
 
+// 预加载 boop 音效，点击触发
+let _boopAudio: HTMLAudioElement | null = null;
+function playBoop() {
+  if (typeof window === "undefined") return;
+  if (!_boopAudio) {
+    _boopAudio = new Audio("/sounds/boop.wav");
+    _boopAudio.preload = "auto";
+    _boopAudio.volume = 0.5;
+  }
+  try {
+    _boopAudio.currentTime = 0;
+    _boopAudio.play().catch(() => {});
+  } catch {}
+}
+
 const PATTERN = [1, 0.5, -0.3, -1, 0.2, 0.75, -0.6, 0.35, -0.85, 0.1];
 
 type BounceCardImage =
@@ -303,6 +318,7 @@ export function BounceCards({
       if (index < 0) return;
       const card = bodies[index];
       if (card && !reduce) card.vs -= 2.2;
+      playBoop();
       wake();
       clickRef.current?.(index);
     };
@@ -319,6 +335,7 @@ export function BounceCards({
       if (index < 0 || !settingsRef.current.clickable) return;
       event.preventDefault();
       if (bodies[index] && !reduce) bodies[index].vs -= 2.2;
+      playBoop();
       wake();
       clickRef.current?.(index);
     };
